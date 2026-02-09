@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chocolate Note 💌</title>
 
 <style>
 *{
@@ -14,40 +14,63 @@
 }
 
 body{
+  width:100vw;
   height:100vh;
-  background:radial-gradient(circle at top, #5a2d2d, #1b0b0b);
+  background:radial-gradient(circle at top, #3a2a20, #120a06);
   display:flex;
   justify-content:center;
   align-items:center;
+  overflow:hidden;
   color:white;
 }
 
+/* Card */
 .card{
-  background:#2b140b;
-  padding:30px;
+  width:340px;
+  max-width:90%;
+  background:#2a1b14;
   border-radius:22px;
-  max-width:85%;
-  box-shadow:0 0 30px rgba(0,0,0,0.7);
+  padding:26px 22px;
   text-align:center;
+  box-shadow:0 0 40px rgba(255,180,120,0.25);
+  position:relative;
 }
 
-/* Heading line */
-.heading{
-  font-style:italic;
-  font-size:1.25rem;
-  color:#ffb7c8;
-  margin-bottom:18px;
-  text-shadow:0 0 10px rgba(255,170,190,0.5);
-}
-
-/* Typewriter text */
+/* Card text */
 .text{
+  font-size:15px;
+  line-height:1.7;
   font-style:italic;
-  font-size:1.15rem;
-  line-height:1.8;
-  color:#ffd6a3;
-  text-shadow:0 0 10px rgba(255,180,120,0.4);
-  min-height:200px;
+  color:#f6e6d6;
+  min-height:170px;
+}
+
+/* Title */
+.title{
+  font-size:18px;
+  margin-bottom:12px;
+  color:#ffd7a3;
+  font-weight:600;
+}
+
+/* Footer */
+.footer{
+  margin-top:14px;
+  font-size:16px;
+  color:#ffb703;
+}
+
+/* Floating chocolates */
+.float{
+  position:absolute;
+  font-size:18px;
+  animation:floatUp 3s linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0); opacity:1;}
+  to{transform:translateY(-120px); opacity:0;}
 }
 </style>
 </head>
@@ -55,36 +78,49 @@ body{
 <body>
 
 <div class="card">
-  <div class="heading">
-    This chocolate is for a pretty girl 🍫✨
-  </div>
-
+  <div class="title">Happy Chocolate Day 🍫</div>
   <div class="text" id="typeText"></div>
+  <div class="footer">🍫❤️</div>
 </div>
 
 <script>
-const msg = `Every petal of this rose is special for you,
+const text = `Every petal of this rose is special for you,
 because your every smile,
 your every blush,
-your every moment of happiness
+your every moment of happiness…
 is very special to me.
 
-Not just today, but every single day,
-I will make you happy with these little surprises
-and choose you as my priority, always.
+Not just today,
+but every single day,
+I will try to make you happy
+with these little surprises
+and always choose you as my priority.
 
-Happy Chocolate Day 🤎🍫`;
+Happy Chocolate Day 🌹🍫`;
 
-let i=0;
-function type(){
-  if(i<msg.length){
-    document.getElementById("typeText").innerHTML +=
-      msg[i]=="\n"?"<br>":msg[i];
+let i = 0;
+const speed = 45;
+const target = document.getElementById("typeText");
+
+function typeWriter(){
+  if(i < text.length){
+    target.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
     i++;
-    setTimeout(type,45);
+    setTimeout(typeWriter, speed);
   }
 }
-type();
+typeWriter();
+
+/* Floating chocolates */
+setInterval(()=>{
+  const el = document.createElement("div");
+  el.className = "float";
+  el.innerHTML = Math.random() > 0.5 ? "🍫" : "❤️";
+  el.style.left = Math.random()*100 + "vw";
+  el.style.bottom = "0px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+},600);
 </script>
 
 </body>
