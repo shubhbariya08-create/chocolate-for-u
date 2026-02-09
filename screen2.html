@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Note 💌</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top, #5a2d2d, #1b0b0b);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.card{
+  background:#2b140b;
+  padding:30px;
+  border-radius:22px;
+  max-width:85%;
+  box-shadow:0 0 30px rgba(0,0,0,0.7);
+  text-align:center;
+}
+
+/* Heading line */
+.heading{
+  font-style:italic;
+  font-size:1.25rem;
+  color:#ffb7c8;
+  margin-bottom:18px;
+  text-shadow:0 0 10px rgba(255,170,190,0.5);
+}
+
+/* Typewriter text */
+.text{
+  font-style:italic;
+  font-size:1.15rem;
+  line-height:1.8;
+  color:#ffd6a3;
+  text-shadow:0 0 10px rgba(255,180,120,0.4);
+  min-height:200px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="heading">
+    This chocolate is for a pretty girl 🍫✨
+  </div>
+
+  <div class="text" id="typeText"></div>
+</div>
+
+<script>
+const msg = `Every petal of this rose is special for you,
+because your every smile,
+your every blush,
+your every moment of happiness
+is very special to me.
+
+Not just today, but every single day,
+I will make you happy with these little surprises
+and choose you as my priority, always.
+
+Happy Chocolate Day 🤎🍫`;
+
+let i=0;
+function type(){
+  if(i<msg.length){
+    document.getElementById("typeText").innerHTML +=
+      msg[i]=="\n"?"<br>":msg[i];
+    i++;
+    setTimeout(type,45);
+  }
+}
+type();
+</script>
+
+</body>
+</html>
